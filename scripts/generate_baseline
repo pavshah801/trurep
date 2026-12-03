@@ -1,0 +1,196 @@
+import importlib.util
+import json
+import os
+import pathlib
+import sys
+from collections import Counter
+
+import mongomock
+import pymongo
+
+DATA_DIR = pathlib.Path("data_trulux")
+BASELINE_DIR = DATA_DIR / "baseline"
+
+BRAND = "Longines"
+BRAND_KEY = "longines"
+
+MONGO_CLIENT = mongomock.MongoClient()
+# IMPORTANT: app1.py and app5.py call client['Trulux_catalogue'] in crud().
+# The snapshot must be loaded into the same database name.
+MONGO_DB = MONGO_CLIENT["Trulux_catalogue"]
+
+pymongo.MongoClient = lambda *a, **kw: MONGO_CLIENT
+os.environ["MONGO_STRING"] = "mongodb://unused/Trulux_catalogue"
+os.environ["ENV_BRND"] = BRAND
+
+SNAPSHOT_FILES = [
+    "model_links_listings", "listings", "caliber_base_new",
+    f"map_subrefnew{BRAND_KEY}v1",
+    f"{BRAND_KEY}_cataloguev1", f"{BRAND_KEY}_cataloguev2",
+    "table_of_brandsinloops", "table_of_brands", "table_of_models",
+]
+
+
+def stream_json_array(path):
+    """Yield one object at a time from a JSON array file."""
+    with path.open(encoding="utf-8") as f:
+        first_char = f.read(1)
+        if first_char != "[":
+            raise ValueError(f"{path} is not a JSON array")
+        buf = ""
+        depth = 0
+        in_string = False
+        escape = False
+        for chunk in iter(lambda: f.read(65536), ""):
+            for ch in chunk:
+                buf += ch
+                if escape:
+                    escape = False
+                    continue
+                if ch == "\\":
+                    escape = True
+                    continue
+                if ch == '"':
+                    in_string = not in_string
+                    continue
+                if in_string:
+                    continue
+                if ch == "{":
+                    depth += 1
+                elif ch == "}":
+                    depth -= 1
+                    if depth == 0:
+                        yield json.loads(buf)
+                        buf = ""
+                elif ch == "," and depth == 0:
+                    buf = ""
+                elif ch == "]" and depth == 0:
+                    return
+
+
+def load_streaming(path, collection):
+    """Insert documents one at a time to avoid loading the whole file."""
+    count = 0
+    for doc in stream_json_array(path):
+        collection.insert_one(doc)
+        count += 1
+    return count
+
+
+for stem in SNAPSHOT_FILES:
+    path = DATA_DIR / f"{stem}.json"
+    if not path.exists():
+        continue
+    size_mb = path.stat().st_size / 1024 / 1024
+    print(f"{stem}.json ({size_mb:.1f} MB): loading...")
+    n = load_streaming(path, MONGO_DB[stem])
+    print(f"{stem}.json: {n} docs loaded")
+
+
+def run_script(name):
+    path = pathlib.Path(name)
+    spec = importlib.util.spec_from_file_location(name[:-3], path)
+    mod = importlib.util.module_from_spec(spec)
+    try:
+        spec.loader.exec_module(mod)
+    except SystemExit:
+        pass
+
+
+SPEC_FIELDS = [
+    "Movement", "Case material", "Bracelet material", "Bezel material",
+    "Dial", "Clasp material", "Clasp", "Dial numerals",
+]
+
+
+def get_field(doc, field):
+    """Try field, then field1 (daggmax string), then field0 (dagg dict)."""
+    for key in (field, f"{field}1", f"{field}0"):
+        v = doc.get(key)
+        if isinstance(v, str) and v not in (None, "Unknown", ""):
+            return v
+    return None
+
+
+def spec_consensus(chosen, all_listings):
+    agree = total_f = 0
+    for f in SPEC_FIELDS:
+        chosen_val = get_field(chosen, f)
+        if chosen_val is None:
+            continue
+        vals = [get_field(l, f) for l in all_listings if get_field(l, f) is not None]
+        if not vals:
+            continue
+        mode = Counter(vals).most_common(1)[0][0]
+        total_f += 1
+        if chosen_val == mode:
+            agree += 1
+    return agree / total_f if total_f else 0.0
+
+
+def compute_a_lst():
+    v1 = MONGO_DB[f"{BRAND_KEY}_cataloguev1"]
+    listings_coll = MONGO_DB["listings"]
+    scores = []
+    for model in v1.find({}):
+        refnum = model.get("refnum")
+        if not refnum:
+            continue
+        all_listings = list(listings_coll.find({"refnum": refnum}))
+        if all_listings:
+            scores.append(spec_consensus(model, all_listings))
+    return sum(scores) / len(scores) if scores else 0.0
+
+
+def compute_a_cal():
+    """caliber_info is expanded into columns in app5.py; count filled by those columns."""
+    v3 = MONGO_DB[f"{BRAND_KEY}_cataloguev3"]
+    total = v3.count_documents({})
+    if total == 0:
+        return 0.0, 0.0, 0.0
+
+    filled = v3.count_documents({
+        "$or": [
+            {"Caliber Number": {"$exists": True, "$nin": ["", "Unknown", None]}},
+            {"Base caliber": {"$exists": True, "$nin": ["", "Unknown", None]}},
+            {"caliber_stories": {"$exists": True, "$nin": ["", "Unknown", None]}},
+            {"Movement": {"$exists": True, "$nin": ["", "Unknown", None]}},
+            {"Manufacturer/Brand": {"$exists": True, "$nin": ["", "Unknown", None]}},
+        ]
+    })
+    f_fill = filled / total
+    r_amb = 0.0
+    return f_fill, r_amb, f_fill * (1 - r_amb)
+
+
+print("running trulux_app1.py...")
+run_script("trulux_app1.py")
+print("running trulux_app5.py...")
+run_script("trulux_app5.py")
+
+n_links = MONGO_DB["model_links_listings"].count_documents({})
+n_v1 = MONGO_DB[f"{BRAND_KEY}_cataloguev1"].count_documents({})
+n_v3 = MONGO_DB[f"{BRAND_KEY}_cataloguev3"].count_documents({})
+
+y1 = n_v1 / n_links if n_links else 0.0
+y2 = n_v3 / n_v1 if n_v1 else 0.0
+
+a_lst = compute_a_lst()
+f_fill, r_amb, a_cal = compute_a_cal()
+
+cr_opt = 0.25 * y1 + 0.25 * y2 + 0.15 * 0.5 + 0.20 * 0.03 + 0.15 * 0.9
+cr_acc = 0.5 * a_lst + 0.5 * a_cal
+
+BASELINE_DIR.mkdir(parents=True, exist_ok=True)
+metrics = {
+    "Y1": round(y1, 4), "Y2": round(y2, 4),
+    "F_fill": round(f_fill, 4), "R_amb": round(r_amb, 4),
+    "A_lst": round(a_lst, 4), "A_cal": round(a_cal, 4),
+    "CR_opt": round(cr_opt, 4), "CR_acc": round(cr_acc, 4),
+}
+(BASELINE_DIR / "metrics.json").write_text(json.dumps(metrics, indent=2))
+(BASELINE_DIR / "cataloguev3.json").write_text(
+    json.dumps(list(MONGO_DB[f"{BRAND_KEY}_cataloguev3"].find({}, {"_id": 0})),
+               default=str, ensure_ascii=False, indent=2)
+)
+print("Baseline written:", metrics)
