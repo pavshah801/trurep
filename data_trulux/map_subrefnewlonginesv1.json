@@ -1,0 +1,442 @@
+[
+  {
+    "name": "Dial Silver",
+    "0": "Dia_Silver",
+    "indexcol": "01"
+  },
+  {
+    "name": "Dial White",
+    "0": "Dia_White",
+    "indexcol": "02"
+  },
+  {
+    "name": "Dial Green",
+    "0": "Dia_Green",
+    "indexcol": "03"
+  },
+  {
+    "name": "Dial Black",
+    "0": "Dia_Black",
+    "indexcol": "05"
+  },
+  {
+    "name": "Dial Mother of pearl",
+    "0": "Dia_Mother of pearl",
+    "indexcol": "06"
+  },
+  {
+    "name": "Dial Grey",
+    "0": "Dia_Grey",
+    "indexcol": "07"
+  },
+  {
+    "name": "Dial Blue",
+    "0": "Dia_Blue",
+    "indexcol": "08"
+  },
+  {
+    "name": "Dial Yellow",
+    "0": "Dia_Yellow",
+    "indexcol": "09"
+  },
+  {
+    "name": "Dial Gold",
+    "0": "Dia_Gold",
+    "indexcol": "10"
+  },
+  {
+    "name": "Dial Brown",
+    "0": "Dia_Brown",
+    "indexcol": "11"
+  },
+  {
+    "name": "Dial Silver (solid)",
+    "0": "Dia_Silver (solid)",
+    "indexcol": "12"
+  },
+  {
+    "name": "Dial Orange",
+    "0": "Dia_Orange",
+    "indexcol": "13"
+  },
+  {
+    "name": "Dial Champagne",
+    "0": "Dia_Champagne",
+    "indexcol": "14"
+  },
+  {
+    "name": "Dial Red",
+    "0": "Dia_Red",
+    "indexcol": "15"
+  },
+  {
+    "name": "Dial Gold (solid)",
+    "0": "Dia_Gold (solid)",
+    "indexcol": "16"
+  },
+  {
+    "name": "Dial Bronze",
+    "0": "Dia_Bronze",
+    "indexcol": "17"
+  },
+  {
+    "name": "Dial Bordeaux",
+    "0": "Dia_Bordeaux",
+    "indexcol": "18"
+  },
+  {
+    "name": "Dial Pink",
+    "0": "Dia_Pink",
+    "indexcol": "19"
+  },
+  {
+    "name": "Bracelet material Leather",
+    "0": "Brm_Leather",
+    "indexcol": "02"
+  },
+  {
+    "name": "Bracelet material Steel",
+    "0": "Brm_Steel",
+    "indexcol": "03"
+  },
+  {
+    "name": "Bracelet material Gold/Steel",
+    "0": "Brm_Gold/Steel",
+    "indexcol": "04"
+  },
+  {
+    "name": "Bracelet material Crocodile skin",
+    "0": "Brm_Crocodile skin",
+    "indexcol": "05"
+  },
+  {
+    "name": "Bracelet material Calf skin",
+    "0": "Brm_Calf skin",
+    "indexcol": "06"
+  },
+  {
+    "name": "Bracelet material Rubber",
+    "0": "Brm_Rubber",
+    "indexcol": "07"
+  },
+  {
+    "name": "Bracelet material Rose gold",
+    "0": "Brm_Rose gold",
+    "indexcol": "08"
+  },
+  {
+    "name": "Bracelet material Plastic",
+    "0": "Brm_Plastic",
+    "indexcol": "09"
+  },
+  {
+    "name": "Bracelet material Lizard skin",
+    "0": "Brm_Lizard skin",
+    "indexcol": "10"
+  },
+  {
+    "name": "Bracelet material Silver",
+    "0": "Brm_Silver",
+    "indexcol": "11"
+  },
+  {
+    "name": "Bracelet material Textile",
+    "0": "Brm_Textile",
+    "indexcol": "12"
+  },
+  {
+    "name": "Bracelet material Yellow gold",
+    "0": "Brm_Yellow gold",
+    "indexcol": "13"
+  },
+  {
+    "name": "Bracelet material Silicon",
+    "0": "Brm_Silicon",
+    "indexcol": "14"
+  },
+  {
+    "name": "Bracelet material Red gold",
+    "0": "Brm_Red gold",
+    "indexcol": "15"
+  },
+  {
+    "name": "Bracelet material Snake skin",
+    "0": "Brm_Snake skin",
+    "indexcol": "16"
+  },
+  {
+    "name": "Bracelet material Titanium",
+    "0": "Brm_Titanium",
+    "indexcol": "17"
+  },
+  {
+    "name": "Bezel material Yellow gold",
+    "0": "Bem_Yellow gold",
+    "indexcol": "02"
+  },
+  {
+    "name": "Bezel material Steel",
+    "0": "Bem_Steel",
+    "indexcol": "03"
+  },
+  {
+    "name": "Bezel material Rose gold",
+    "0": "Bem_Rose gold",
+    "indexcol": "04"
+  },
+  {
+    "name": "Bezel material Silver",
+    "0": "Bem_Silver",
+    "indexcol": "05"
+  },
+  {
+    "name": "Bezel material Ceramic",
+    "0": "Bem_Ceramic",
+    "indexcol": "06"
+  },
+  {
+    "name": "Bezel material Aluminum",
+    "0": "Bem_Aluminum",
+    "indexcol": "07"
+  },
+  {
+    "name": "Bezel material Titanium",
+    "0": "Bem_Titanium",
+    "indexcol": "08"
+  },
+  {
+    "name": "Bezel material Gold/Steel",
+    "0": "Bem_Gold/Steel",
+    "indexcol": "09"
+  },
+  {
+    "name": "Bezel material Red gold",
+    "0": "Bem_Red gold",
+    "indexcol": "10"
+  },
+  {
+    "name": "Bezel material Bronze",
+    "0": "Bem_Bronze",
+    "indexcol": "11"
+  },
+  {
+    "name": "Bezel material Tantalum",
+    "0": "Bem_Tantalum",
+    "indexcol": "12"
+  },
+  {
+    "name": "Bezel material Plastic",
+    "0": "Bem_Plastic",
+    "indexcol": "13"
+  },
+  {
+    "name": "Dial numerals Arabic numerals",
+    "0": "Din_Arabic numerals",
+    "indexcol": "02"
+  },
+  {
+    "name": "Dial numerals No numerals",
+    "0": "Din_No numerals",
+    "indexcol": "03"
+  },
+  {
+    "name": "Dial numerals Roman numerals",
+    "0": "Din_Roman numerals",
+    "indexcol": "04"
+  },
+  {
+    "name": "Bracelet color Black",
+    "0": "Brc_Black",
+    "indexcol": "02"
+  },
+  {
+    "name": "Bracelet color Steel",
+    "0": "Brc_Steel",
+    "indexcol": "03"
+  },
+  {
+    "name": "Bracelet color Silver",
+    "0": "Brc_Silver",
+    "indexcol": "04"
+  },
+  {
+    "name": "Bracelet color Gold/Steel",
+    "0": "Brc_Gold/Steel",
+    "indexcol": "05"
+  },
+  {
+    "name": "Bracelet color Grey",
+    "0": "Brc_Grey",
+    "indexcol": "06"
+  },
+  {
+    "name": "Bracelet color Brown",
+    "0": "Brc_Brown",
+    "indexcol": "07"
+  },
+  {
+    "name": "Bracelet color Beige",
+    "0": "Brc_Beige",
+    "indexcol": "08"
+  },
+  {
+    "name": "Bracelet color Gold",
+    "0": "Brc_Gold",
+    "indexcol": "09"
+  },
+  {
+    "name": "Bracelet color Green",
+    "0": "Brc_Green",
+    "indexcol": "10"
+  },
+  {
+    "name": "Bracelet color Pink",
+    "0": "Brc_Pink",
+    "indexcol": "11"
+  },
+  {
+    "name": "Bracelet color Blue",
+    "0": "Brc_Blue",
+    "indexcol": "12"
+  },
+  {
+    "name": "Bracelet color Bordeaux",
+    "0": "Brc_Bordeaux",
+    "indexcol": "13"
+  },
+  {
+    "name": "Bracelet color Bronze",
+    "0": "Brc_Bronze",
+    "indexcol": "14"
+  },
+  {
+    "name": "Bracelet color White",
+    "0": "Brc_White",
+    "indexcol": "15"
+  },
+  {
+    "name": "Bracelet color Red",
+    "0": "Brc_Red",
+    "indexcol": "16"
+  },
+  {
+    "name": "Bracelet color Orange",
+    "0": "Brc_Orange",
+    "indexcol": "17"
+  },
+  {
+    "name": "Bracelet color Yellow",
+    "0": "Brc_Yellow",
+    "indexcol": "18"
+  },
+  {
+    "name": "Clasp material Gold/Steel",
+    "0": "Clm_Gold/Steel",
+    "indexcol": "02"
+  },
+  {
+    "name": "Clasp material Steel",
+    "0": "Clm_Steel",
+    "indexcol": "03"
+  },
+  {
+    "name": "Clasp material Yellow gold",
+    "0": "Clm_Yellow gold",
+    "indexcol": "04"
+  },
+  {
+    "name": "Clasp material Rose Gold",
+    "0": "Clm_Rose Gold",
+    "indexcol": "05"
+  },
+  {
+    "name": "Clasp material Silver",
+    "0": "Clm_Silver",
+    "indexcol": "06"
+  },
+  {
+    "name": "Clasp material Bronze",
+    "0": "Clm_Bronze",
+    "indexcol": "07"
+  },
+  {
+    "name": "Clasp material Plastic",
+    "0": "Clm_Plastic",
+    "indexcol": "08"
+  },
+  {
+    "name": "Clasp material Titanium",
+    "0": "Clm_Titanium",
+    "indexcol": "09"
+  },
+  {
+    "name": "Clasp Buckle",
+    "0": "Cla_Buckle",
+    "indexcol": "02"
+  },
+  {
+    "name": "Clasp Fold clasp",
+    "0": "Cla_Fold clasp",
+    "indexcol": "03"
+  },
+  {
+    "name": "Clasp Fold clasp, hidden",
+    "0": "Cla_Fold clasp, hidden",
+    "indexcol": "04"
+  },
+  {
+    "name": "Clasp Double-fold clasp",
+    "0": "Cla_Double-fold clasp",
+    "indexcol": "05"
+  },
+  {
+    "name": "Clasp Jewelry clasp",
+    "0": "Cla_Jewelry clasp",
+    "indexcol": "06"
+  },
+  {
+    "name": "Case material Yellow gold",
+    "0": "Cam_Yellow gold",
+    "indexcol": "01"
+  },
+  {
+    "name": "Case material Steel",
+    "0": "Cam_Steel",
+    "indexcol": "02"
+  },
+  {
+    "name": "Case material Rose gold",
+    "0": "Cam_Rose gold",
+    "indexcol": "04"
+  },
+  {
+    "name": "Case material Ceramic",
+    "0": "Cam_Ceramic",
+    "indexcol": "05"
+  },
+  {
+    "name": "Case material Gold/Steel",
+    "0": "Cam_Gold/Steel",
+    "indexcol": "06"
+  },
+  {
+    "name": "Case material Titanium",
+    "0": "Cam_Titanium",
+    "indexcol": "07"
+  },
+  {
+    "name": "Case material Red gold",
+    "0": "Cam_Red gold",
+    "indexcol": "08"
+  },
+  {
+    "name": "Case material White gold",
+    "0": "Cam_White gold",
+    "indexcol": "09"
+  },
+  {
+    "name": "Case material Aluminum",
+    "0": "Cam_Aluminum",
+    "indexcol": "10"
+  }
+]
